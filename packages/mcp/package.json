@@ -1,0 +1,38 @@
+{
+  "name": "@sinosignal/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for SinoSignal — give AI agents English release notes from Chinese AI labs",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sinosignal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YangWenfeng/sinosignal.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/YangWenfeng/sinosignal/issues"
+  },
+  "bin": {
+    "sinosignal-mcp": "./src/index.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@sinosignal/lib": "0.1.0"
+  },
+  "keywords": [
+    "sinosignal",
+    "mcp",
+    "model-context-protocol",
+    "china-ai",
+    "releases",
+    "changelog"
+  ]
+}

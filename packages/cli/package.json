@@ -1,0 +1,37 @@
+{
+  "name": "@sinosignal/cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for SinoSignal — English release notes from Chinese AI labs, in your terminal",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sinosignal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YangWenfeng/sinosignal.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/YangWenfeng/sinosignal/issues"
+  },
+  "bin": {
+    "sinosignal": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@sinosignal/lib": "0.1.0"
+  },
+  "keywords": [
+    "sinosignal",
+    "cli",
+    "china-ai",
+    "releases",
+    "changelog",
+    "release-notes"
+  ]
+}

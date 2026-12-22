@@ -1,0 +1,27 @@
+{
+  "name": "sinosignal-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public packages for the SinoSignal API: CLI and MCP server",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sinosignal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YangWenfeng/sinosignal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YangWenfeng/sinosignal/issues"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "sinosignal": "node packages/cli/src/index.js"
+  }
+}

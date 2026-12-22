@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: SinoSignal website
+    url: https://sinosignal.dev
+    about: Browse releases, products, and API docs on sinosignal.dev

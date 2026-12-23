@@ -88,6 +88,54 @@ claude mcp add sinosignal -- node /absolute/path/to/sinosignal/packages/mcp/src/
 
 If you saved a key with `sinosignal auth set`, the server reads it from `~/.sinosignal/credentials.json`; otherwise you can pass `"env": { "SINOSIGNAL_API_KEY": "..." }`.
 
+### Remote MCP server (Pro & Team)
+
+SinoSignal also hosts a remote MCP server (Streamable HTTP, JSON-RPC 2.0) at `https://sinosignal.dev/api/mcp`. It requires a SinoSignal **Pro or Team** API key, sent as `Authorization: Bearer <key>` or `X-API-Key: <key>`; requests without a valid key get HTTP 401, and Free-plan keys get HTTP 403. Create a key on your [account page](https://sinosignal.dev/account).
+
+Cursor, or any client with native remote MCP support (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "sinosignal": {
+      "url": "https://sinosignal.dev/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_SINOSIGNAL_API_KEY" }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http sinosignal https://sinosignal.dev/api/mcp --header "Authorization: Bearer YOUR_SINOSIGNAL_API_KEY"
+```
+
+Claude Desktop (stdio-only clients) via the `mcp-remote` bridge (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "sinosignal": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://sinosignal.dev/api/mcp", "--header", "Authorization: Bearer ${SINOSIGNAL_API_KEY}"],
+      "env": { "SINOSIGNAL_API_KEY": "YOUR_SINOSIGNAL_API_KEY" }
+    }
+  }
+}
+```
+
+Quick check with curl:
+
+```bash
+curl -s -X POST https://sinosignal.dev/api/mcp \
+  -H "Authorization: Bearer $SINOSIGNAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_releases","arguments":{"company":"deepseek","limit":5}}}'
+```
+
+The remote server exposes `list_releases` (the stdio server's `list_latest_releases` is accepted as an alias), `get_release`, `search_releases` (argument `q`; `query` is also accepted), `list_companies`, and `list_products`. See [sinosignal.dev/docs/api](https://sinosignal.dev/docs/api).
+
 ### Tools
 
 | Tool | Arguments | Description |
